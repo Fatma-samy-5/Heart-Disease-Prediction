@@ -1,0 +1,38 @@
+{
+    "n_features": 18,
+    "n_samples": 297,
+    "feature_names": [
+        "age",
+        "trestbps",
+        "chol",
+        "thalach",
+        "oldpeak",
+        "ca",
+        "sex_1.0",
+        "cp_2.0",
+        "cp_3.0",
+        "cp_4.0",
+        "fbs_1.0",
+        "restecg_1.0",
+        "restecg_2.0",
+        "exang_1.0",
+        "slope_2.0",
+        "slope_3.0",
+        "thal_6.0",
+        "thal_7.0"
+    ],
+    "target_distribution": {
+        "0": 160,
+        "1": 137
+    },
+    "best_models": [
+        "Logistic Regression",
+        "Random Forest",
+        "SVM"
+    ],
+    "model_accuracies": {
+        "Logistic Regression": 0.8667,
+        "Random Forest": 0.8333,
+        "SVM": 0.8667
+    }
+}

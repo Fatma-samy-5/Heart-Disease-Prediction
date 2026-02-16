@@ -1,0 +1,44 @@
+
+========================================
+HEART DISEASE PREDICTION MODEL
+========================================
+
+📌 Model Files:
+   - model_logistic_regression.joblib  : Logistic Regression pipeline
+   - model_random_forest.joblib         : Random Forest pipeline
+   - model_svm.joblib                   : SVM pipeline
+   - feature_names.txt                  : List of feature names
+   - model_metadata.json                : Model metadata
+
+📊 Model Performance:
+   Logistic Regression:
+      - Accuracy: 86.67%
+      - AUC-ROC: 94.98%
+   
+   Random Forest:
+      - Accuracy: 83.33%
+      - AUC-ROC: 92.19%
+   
+   SVM:
+      - Accuracy: 86.67%
+      - AUC-ROC: 95.54%
+
+🔧 How to use:
+   import joblib
+   import pandas as pd
+   
+   # Load model
+   model = joblib.load('model_svm.joblib')
+   
+   # Load feature names
+   with open('feature_names.txt', 'r') as f:
+       features = [line.strip() for line in f]
+   
+   # Prepare your data
+   # new_data = pd.DataFrame([your_values], columns=features)
+   
+   # Make prediction
+   # prediction = model.predict(new_data)
+   # probability = model.predict_proba(new_data)
+
+📅 Created: 2026-02-16 21:29:28

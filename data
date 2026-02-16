@@ -1,0 +1,24 @@
+import pandas as pd
+file_path ="D:\Heart_Disease_Project_old\heart+disease\processed.cleveland.data"
+column_names = ['age', 'sex', 'cp', 'trestbps', 'chol', 'fbs', 'restecg', 
+                'thalach', 'exang', 'oldpeak', 'slope', 'ca', 'thal', 'target']
+#convert file into csv 
+# convert missing values with symbol "?" into none
+df = pd.read_csv(file_path, names=column_names, header=None, na_values='?') 
+print(df.head()) #show me the data
+print(f"\nOriginal dataset shape: {df.shape}")
+print("\n Missing values in each raw: ")
+print(df.isnull().sum())  # to show me missing data in each raw
+df_cleaned =df.dropna()  # remove tme missing data as it is small
+print("Missing values after removal:")
+print(df_cleaned.isnull().sum()) #Verify that there are no more missing values
+print(f"Cleaned dataset shape: {df_cleaned.shape}")
+## List of categorical columns to encode 
+categorical_cols = ['sex', 'cp', 'fbs', 'restecg', 'exang', 'slope', 'thal']
+
+# Apply One-Hot Encoding
+df_encoded = pd.get_dummies(df_cleaned, columns=categorical_cols, drop_first=True)
+
+# Display the first few rows of the encoded dataframe
+print("Data after One-Hot Encoding:")
+print(df_encoded.head())

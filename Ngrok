@@ -1,0 +1,59 @@
+# ngrok_setup.py
+import subprocess
+import time
+import requests
+import streamlit.web.cli as stcli
+import sys
+
+print("="*60)
+print("🔹 DEPLOYING STREAMLIT APP WITH NGROK")
+print("="*60)
+
+print("\n📌 Starting Streamlit app...")
+streamlit_process = subprocess.Popen([
+    sys.executable, "-m", "streamlit", "run", "app.py",
+    "--server.port", "8501",
+    "--server.address", "0.0.0.0"
+])
+
+time.sleep(5)
+
+print("\n📌 Starting Ngrok tunnel...")
+ngrok_process = subprocess.Popen([
+    "ngrok", "http", "8501"
+], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+time.sleep(3)
+
+try:
+    response = requests.get("http://localhost:4040/api/tunnels")
+    tunnels = response.json()['tunnels']
+    public_url = tunnels[0]['public_url']
+    
+    print("\n" + "="*60)
+    print("🎉 YOUR APP IS LIVE!")
+    print("="*60)
+    print(f"\n📱 Public URL: {public_url}")
+    print("\n⚠️  This URL will expire when you close this terminal")
+    print("\nPress Ctrl+C to stop the server")
+    
+    with open('ngrok_url.txt', 'w') as f:
+        f.write(f"Streamlit App URL: {public_url}\n")
+        f.write(f"Generated: {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
+    
+    print(f"\n✅ URL saved to 'ngrok_url.txt'")
+    
+except Exception as e:
+    print(f"\n❌ Error getting Ngrok URL: {e}")
+    print("\nTry opening Ngrok manually:")
+    print("1. Open a new terminal")
+    print("2. Run: ngrok http 8501")
+    print("3. Copy the forwarding URL")
+
+try:
+    streamlit_process.wait()
+except KeyboardInterrupt:
+    print("\n\n🛑 Stopping servers...")
+    streamlit_process.terminate()
+    ngrok_process.terminate()
+    print("✅ Done!")
